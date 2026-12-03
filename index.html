@@ -1,317 +1,117 @@
-<!DOCTYPE html>
-
-<!-- yes this is vibe-coded -->
-
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>sam</title>
-<script src="https://unpkg.com/@rive-app/webgl2"></script>
-
-<style>
-:root {
-  --blue: #0078d7;
-  --white: #ffffff;
-  --white-dim: rgba(255,255,255,0.55);
-  --white-faint: rgba(255,255,255,0.12);
-  --font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-}
-
-html, body {
-  background-color: var(--blue);
-  color: var(--white);
-  font-family: var(--font);
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-.page {
-  display: grid;
-  grid-template-columns: 1fr 380px;
-  gap: 4rem;
-  padding: 12vh 12vw 5rem 12vw; 
-  align-items: start;
-}
-
-.left { min-width: 0; }
-
-.sad-face {
-  font-size: clamp(5rem, 13vw, 8.5rem);
-  font-weight: 300;
-  line-height: 1;
-  margin-bottom: 1.8rem;
-  letter-spacing: -0.01em;
-  display: block;
-  min-height: 1.1em;
-}
-
-.sad-face::after {
-  content: ":(";
-  animation: glitchFace 4s steps(1) infinite;
-}
-
-@keyframes glitchFace {
-  0%   { content: ":("; }
-  14%  { content: ":)"; }
-  28%  { content: ":|"; }
-  42%  { content: ":/"; }
-  56%  { content: "xD"; }
-  70%  { content: ":o"; }
-  84%  { content: ";)"; }
-  100% { content: ":("; }
-}
-
-.tagline {
-  font-size: clamp(0.88rem, 1.6vw, 1.05rem);
-  font-weight: 400;
-  line-height: 1.7;
-  max-width: 520px;
-  color: rgba(255,255,255,0.92);
-  margin-bottom: 4rem;
-}
-
-.section {
-  margin-bottom: 3.5rem;
-}
-
-.section-label {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--white-dim);
-  margin-bottom: 1.5rem;
-}
-
-.link-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.item-row {
-  font-size: 0.88rem;
-  display: flex;
-  align-items: baseline;
-  gap: 1rem;
-}
-
-.link-num {
-  font-size: 0.68rem;
-  color: var(--white-dim);
-  flex-shrink: 0;
-  min-width: 2.5rem;
-}
-
-.item-row a {
-  color: var(--white);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: rgba(255,255,255,0.4);
-  transition: text-decoration-color 0.18s;
-}
-
-.item-row a:hover {
-  text-decoration-color: var(--white);
-}
-
-.canvas-wrapper {
-  width: 100%;
-  height: 320px;
-  margin-top: 1.5rem;
-  border: none; 
-  position: relative;
-  background-color: var(--white);
-  border-radius: 2px;
-}
-
-#rive-canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.disclaimer {
-  margin-top: 1rem;
-  font-size: 0.72rem;
-  line-height: 1.5;
-  color: var(--white-dim);
-  max-width: 480px;
-  padding-left: 3.5rem;
-}
-
-.rive-toggle {
-  background: none;
-  border: none;
-  color: var(--white);
-  font-family: var(--font);
-  font-size: 0.88rem;
-  cursor: pointer;
-  padding: 0;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: rgba(255,255,255,0.4);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.toggle-arrow {
-  width: 0.8rem;
-  height: 0.8rem;
-  transition: transform 0.3s ease;
-}
-
-.rive-toggle[aria-expanded="false"] .toggle-arrow {
-  transform: rotate(-90deg);
-}
-
-.rive-collapsible {
-  display: grid;
-  grid-template-rows: 1fr;
-  transition: grid-template-rows 0.38s ease, opacity 0.3s ease;
-}
-
-.rive-collapsible.is-collapsed {
-  grid-template-rows: 0fr;
-  opacity: 0;
-}
-
-.rive-collapsible-inner { overflow: hidden; }
-
-@media (max-width: 850px) {
-  .page { grid-template-columns: 1fr; padding: 8vh 8vw; gap: 3rem; }
-  .disclaimer { padding-left: 0; }
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ed">
+  <meta name="description" content="Motion graphics, interactive animation, and open-source projects by Sam.">
+  <title>Sam’s motion archive — samuelnotfound</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23f6f3ed'/%3E%3Cpath d='M8 29l5-18h5l-5 18zm8 0 5-18h5l-5 18zm8 0 5-18h5l-5 18z' fill='%23e55337'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/leckerli-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="portfolio.js" defer></script>
 </head>
-<body>
-
-<div class="page">
-  <div class="left">
-    <div class="sad-face"></div>
-    <p class="tagline">interactive motion design and open source tech enthusiast.</p>
-
-    <!-- RIVE SECTION -->
-    <div class="section">
-      <div class="section-label">interactive animations</div>
-      <div class="item-row">
-        <span class="link-num">01 —</span>
-        <button class="rive-toggle" id="rive-toggle" aria-expanded="true" aria-controls="rive-collapsible">
-          <svg class="toggle-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-          rive: interactive radtech skeleton
-        </button>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>samuelnotfound</a>
+      <a class="sticker mint github" href="https://github.com/samuelnotfound">GitHub <span class="code-icon" aria-hidden="true">&lt;/&gt;</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-title-group">
+          <span class="fruit-sticker berry" aria-hidden="true"><i></i></span>
+          <span class="fruit-sticker pepper" aria-hidden="true"><i></i></span>
+          <span class="fruit-sticker orange" aria-hidden="true"><i></i></span>
+          <h1 id="hero-title">Motion <em>archive!</em></h1>
+        </div>
+        <p class="intro">I’m Sam. I make motion graphics and interactive animations, and I tinker with open-source software.</p>
+        <nav class="hero-actions" aria-label="Explore the portfolio">
+          <a class="sticker blue" href="#films"><span class="reel-icon" aria-hidden="true"></span>Browse films</a>
+          <a class="sticker lilac" href="#interactive"><span class="spark-icon" aria-hidden="true"></span>Try the animation</a>
+          <a class="sticker lime" href="#source"><span class="code-icon" aria-hidden="true">&lt;/&gt;</span>Open source</a>
+        </nav>
       </div>
+    </section>
 
-      <div class="rive-collapsible" id="rive-collapsible">
-        <div class="rive-collapsible-inner">
-          <p class="disclaimer">
-            probably going to be my last rive animation since rive placed the export feature behind a subscription.
-            <br><br>
-            touch scrolling is disabled within the white box to prioritize character interaction. please swipe outside the box to scroll.
-          </p>
-          <div class="canvas-wrapper">
-            <canvas id="rive-canvas"></canvas>
+    <section class="wrap section" id="films" aria-labelledby="films-title">
+      <div class="section-head">
+        <h2 id="films-title">Selected <em>films.</em></h2>
+        <p>Event films, teasers, and short edits I made with my college’s student creatives committee.</p>
+      </div>
+      <div class="film-grid">
+        <a class="film" href="https://www.facebook.com/SWUPHINMARADTECH/videos/8905032262884044/" data-ratio="1.77778" aria-label="Watch RadTech Days teaser">
+          <div class="poster"><img src="assets/radtech-days.webp" alt="" loading="lazy"><span class="play-circle" aria-hidden="true"><span class="play-icon"></span></span></div>
+          <div class="film-caption"><p>Harry Potter-inspired teaser <span> / </span> 2025</p><h3>RadTech Days teaser</h3></div>
+        </a>
+        <a class="film" href="https://www.facebook.com/SWUPHINMARADTECH/videos/543834855218148/" data-ratio="1.33333" aria-label="Watch RTLE send-off">
+          <div class="poster"><img src="assets/rtle-send-off.webp" alt="" loading="lazy"><span class="play-circle" aria-hidden="true"><span class="play-icon"></span></span></div>
+          <div class="film-caption"><p>Event film <span> / </span> 2024</p><h3>RTLE send-off</h3></div>
+        </a>
+        <a class="film" href="https://www.facebook.com/SWUPHINMARADTECH/videos/1788839725275972/" data-ratio="1.33333" aria-label="Watch World Radiography Day">
+          <div class="poster"><img src="assets/radiography-day.webp" alt="" loading="lazy"><span class="play-circle" aria-hidden="true"><span class="play-icon"></span></span></div>
+          <div class="film-caption"><p>Event film <span> / </span> 2024</p><h3>World Radiography Day</h3></div>
+        </a>
+        <a class="film" href="https://www.facebook.com/SWUPHINMARADTECH/videos/621965516994419/" data-ratio="1" aria-label="Watch Squid Game-inspired meme">
+          <div class="poster"><img src="assets/squid-game.webp" alt="" loading="lazy"><span class="play-circle" aria-hidden="true"><span class="play-icon"></span></span></div>
+          <div class="film-caption"><p>Short edit</p><h3>Squid Game-inspired meme</h3></div>
+        </a>
+        <a class="film" href="https://www.facebook.com/SWUPHINMARADTECH/videos/852402869656104/" target="_blank" rel="noopener" aria-label="Watch SWU RadTech throwback on Facebook">
+          <div class="poster"><img src="assets/swu-throwback.webp" alt="" loading="lazy"><span class="on-facebook">Watch on Facebook</span></div>
+          <div class="film-caption"><p>Retrospective <span> / </span> 2024</p><h3>SWU RadTech throwback</h3></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="lab" id="interactive" aria-labelledby="lab-title">
+      <div class="wrap lab-grid">
+        <div class="lab-copy">
+          <p class="eyebrow">Interactive animation</p>
+          <h2 id="lab-title">RadTech <em>skeleton.</em></h2>
+          <p>Click or tap the skeleton to make it jump. Try Run to set it in motion, or Color to change its outfit.</p>
+          <p class="touch-note">On a touchscreen, swipe outside the canvas to scroll.</p>
+          <a class="sticker lilac standalone" href="https://samuelnotfound.github.io/rive-skeleton/"><span class="spark-icon" aria-hidden="true"></span>Open standalone animation</a>
+          <details><summary>Artist’s note</summary><p>This may be my last Rive animation, since exporting moved behind a subscription.</p></details>
+        </div>
+        <div class="rive-panel">
+          <div class="canvas-stage" id="stage">
+            <canvas id="skeleton" aria-label="Interactive RadTech skeleton animation"></canvas>
+            <p id="rive-message" role="status">Loading animation…</p>
           </div>
+          <div class="stage-controls">
+            <span>Rive <span class="divider">/</span> Character study</span>
+            <button class="sticker lilac" id="motion-toggle" type="button" disabled>Pause animation</button>
+          </div>
+          <noscript><p>Enable JavaScript or open the standalone animation.</p></noscript>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="section">
-      <div class="section-label">motion graphics</div>
-      <ul class="link-list">
-        <li class="item-row">
-          <span class="link-num">01 —</span>
-          <a href="https://www.facebook.com/share/v/1DaxfJtjxp/" target="_blank"><b>2024</b> RTLE send off</a>
-        </li>
-        <li class="item-row">
-          <span class="link-num">02 —</span>
-          <a href="https://www.facebook.com/share/v/19vew3WzAB/" target="_blank"><b>2024</b> swu radtech throwback</a>
-        </li>
-        <li class="item-row">
-  <span class="link-num">05 —</span>
-  <a href="https://www.facebook.com/share/v/1BEWpBkV3A/?mibextid=wwXIfr" target="_blank"><b>2024</b> world radiography day event</a>
-</li>
-        <li class="item-row">
-          <span class="link-num">03 —</span>
-          <a href="https://www.facebook.com/share/v/1DKPSCHJSy/?mibextid=wwXIfr" target="_blank">squid game inspired meme</a>
-        </li>
-        <li class="item-row">
-          <span class="link-num">04 —</span>
-          <a href="https://www.facebook.com/share/v/1Yp1v3f4k2/?mibextid=wwXIfr" target="_blank"><b>2025</b> harry potter inspired radtech days teaser</a>
-        </li>
-      </ul>
-      <p class="disclaimer">
-        motion design projects i made back when i was a creatives committee at my college's student body organization.
-      </p>
-    </div>
+    <section class="wrap section" id="source" aria-labelledby="source-title">
+      <div class="section-head">
+        <h2 id="source-title">Open <em>source.</em></h2>
+        <p>Tools I build, hardware I experiment with, and notes from running macOS on PC laptops.</p>
+      </div>
+      <div class="project-pair">
+        <article class="project-card asus"><h3>ASUS Vivobook X1605VA Hackintosh</h3><p>OpenCore for macOS Tahoe, with custom ASUS controls and touchpad support in the boot picker.</p><a class="sticker mint" href="https://github.com/samuelnotfound/Asus-X1605VA-Hackintosh-Tahoe">View configuration</a></article>
+        <article class="project-card drive"><h3>Drive Preview Exporter</h3><p>A Chrome extension for exporting video and PDF previews you can access in Google Drive.</p><a class="sticker blue" href="https://github.com/samuelnotfound/Drive-Preview-Exporter">View extension</a></article>
+      </div>
+      <div class="source-list">
+        <article><h3>ACPI USB mapping</h3><p>A walkthrough based on my USB port mapping method.</p><a href="https://github.com/5T33Z0/OC-Little-Translated/blob/main/Content/03_USB_Fixes/ACPI_Mapping_USB_Ports/XHUB_Method/README.md">Guide</a></article>
+        <article><h3>Acer Aspire E1-572G</h3><p>My archived OpenCore configuration for the Acer Aspire laptop.</p><a href="https://github.com/samuelnotfound/E1-572G-Hackintosh">View configuration</a></article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a class="wordmark" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>samuelnotfound</a><a class="sticker apricot" href="#top">Back to top</a></div></footer>
 
-    <!-- HACKINTOSH SECTION -->
-    <div class="section">
-      <div class="section-label">hackintosh projects</div>
-      <ul class="link-list">
-        <li class="item-row">
-          <span class="link-num">01 —</span>
-          <span>improved <a href="https://github.com/5T33Z0/OC-Little-Translated/blob/main/Content/03_USB_Fixes/ACPI_Mapping_USB_Ports/XHUB_Method/README.md" target="_blank">ACPI USB mapping guide</a> based on my <a href="https://github.com/samuelnotfound/miscellaneous-hackintosh-guides/blob/main/SSDT_USB_Mapping/README.md" target="_blank">original guide</a></span>
-        </li>
-        <li class="item-row">
-          <span class="link-num">02 —</span>
-          <span><a href="https://github.com/samuelnotfound/E1-572G-Hackintosh" target="_blank">hackintosh config</a> for Acer Aspire E1-572G (archived)</span>
-        </li>
-        <li class="item-row">
-          <span class="link-num">03 —</span>
-          <span><a href="https://github.com/samuelnotfound/miscellaneous-hackintosh-guides" target="_blank">miscellaneous hackintosh guides</a> (archived)</span>
-        </li>
-      </ul>
-      <p class="disclaimer">
-        things i did back when i was still interested with building, and learning the inner workings of a hackintosh.
-      </p>
-    </div>
-
-  </div>
-
-  <div class="right"></div>
-</div>
-
-<script>
-const canvas = document.getElementById("rive-canvas");
-let riveInstance = null;
-
-try {
-  riveInstance = new rive.Rive({
-    src: "https://raw.githubusercontent.com/samuelnotfound/rive-skeleton/main/skeleton2.riv",
-    canvas: canvas,
-    stateMachines: "State Machine 1",
-    artboard: "Artboard",
-    autoplay: true,
-    onLoad: () => riveInstance.resizeDrawingSurfaceToCanvas(),
-  });
-} catch(e) { console.warn(e); }
-
-function resizeRive() {
-  if (riveInstance && canvas.clientWidth > 0)
-    riveInstance.resizeDrawingSurfaceToCanvas();
-}
-
-window.addEventListener("resize", resizeRive);
-
-const toggleBtn = document.getElementById("rive-toggle");
-const collapsible = document.getElementById("rive-collapsible");
-
-toggleBtn.addEventListener("click", () => {
-  const expanded = toggleBtn.getAttribute("aria-expanded") === "true";
-  toggleBtn.setAttribute("aria-expanded", String(!expanded));
-  collapsible.classList.toggle("is-collapsed", expanded);
-  if (!expanded) collapsible.addEventListener("transitionend", resizeRive, { once: true });
-});
-</script>
-
+  <dialog id="screening" aria-labelledby="screening-title">
+    <div class="screening-head"><h2 id="screening-title">Film player</h2><button type="button" class="sticker apricot close" autofocus aria-label="Close player">×</button></div>
+    <div id="player"></div>
+    <div class="screening-foot"><span>Facebook Video</span><a id="original-post" target="_blank" rel="noopener">Watch on Facebook</a></div>
+  </dialog>
 </body>
+</html>

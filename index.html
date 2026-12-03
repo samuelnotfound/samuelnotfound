@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111110">
+  <meta name="theme-color" content="#f6f3ed">
   <meta name="description" content="Motion graphics, interactive animation, and open-source projects by Sam.">
   <title>Sam’s motion archive — samuelnotfound</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23111110'/%3E%3Cpath d='M8 29l5-18h5l-5 18zm8 0 5-18h5l-5 18zm8 0 5-18h5l-5 18z' fill='%23ff823e'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23f6f3ed'/%3E%3Cpath d='M8 29l5-18h5l-5 18zm8 0 5-18h5l-5 18zm8 0 5-18h5l-5 18z' fill='%23e55337'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/leckerli-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="portfolio.js" defer></script>
 </head>
@@ -15,33 +17,30 @@
   <header class="masthead">
     <div class="wrap masthead-inner">
       <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>samuelnotfound</a>
-      <nav aria-label="Portfolio">
-        <a href="#films">Films</a>
-        <a href="#interactive">Interactive</a>
-        <a href="#source">Open source</a>
-      </nav>
-      <a class="github" href="https://github.com/samuelnotfound">GitHub <span class="external" aria-hidden="true"></span></a>
+      <a class="sticker mint github" href="https://github.com/samuelnotfound">GitHub <span class="code-icon" aria-hidden="true">&lt;/&gt;</span></a>
     </div>
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-art" src="assets/film-strip.webp" width="1440" height="720" alt="" fetchpriority="high">
       <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="rule"></span> Sam’s portfolio</p>
-          <h1 id="hero-title">Motion <em>archive.</em></h1>
-          <p class="intro">I’m Sam. I make motion graphics and interactive animations, and I tinker with open-source software.</p>
-          <div class="hero-actions">
-            <a class="primary" href="#films"><span class="play-icon" aria-hidden="true"></span>Browse films</a>
-            <a class="text-action" href="#interactive">Try the animation</a>
-          </div>
+        <div class="hero-title-group">
+          <span class="fruit-sticker berry" aria-hidden="true"><i></i></span>
+          <span class="fruit-sticker pepper" aria-hidden="true"><i></i></span>
+          <span class="fruit-sticker orange" aria-hidden="true"><i></i></span>
+          <h1 id="hero-title">Motion <em>archive!</em></h1>
         </div>
+        <p class="intro">I’m Sam. I make motion graphics and interactive animations, and I tinker with open-source software.</p>
+        <nav class="hero-actions" aria-label="Explore the portfolio">
+          <a class="sticker blue" href="#films"><span class="reel-icon" aria-hidden="true"></span>Browse films</a>
+          <a class="sticker lilac" href="#interactive"><span class="spark-icon" aria-hidden="true"></span>Try the animation</a>
+          <a class="sticker lime" href="#source"><span class="code-icon" aria-hidden="true">&lt;/&gt;</span>Open source</a>
+        </nav>
       </div>
     </section>
 
     <section class="wrap section" id="films" aria-labelledby="films-title">
       <div class="section-head">
-        <div><p class="eyebrow"><span class="rule"></span> Motion graphics</p><h2 id="films-title">Selected films<span>.</span></h2></div>
+        <h2 id="films-title">Selected <em>films.</em></h2>
         <p>Event films, teasers, and short edits I made with my college’s student creatives committee.</p>
       </div>
       <div class="film-grid">
@@ -71,11 +70,11 @@
     <section class="lab" id="interactive" aria-labelledby="lab-title">
       <div class="wrap lab-grid">
         <div class="lab-copy">
-          <p class="eyebrow"><span class="rule"></span> Interactive animation</p>
+          <p class="eyebrow">Interactive animation</p>
           <h2 id="lab-title">RadTech <em>skeleton.</em></h2>
           <p>Click or tap the skeleton to make it jump. Try Run to set it in motion, or Color to change its outfit.</p>
           <p class="touch-note">On a touchscreen, swipe outside the canvas to scroll.</p>
-          <a class="text-action" href="https://samuelnotfound.github.io/rive-skeleton/">Open standalone animation</a>
+          <a class="sticker lilac standalone" href="https://samuelnotfound.github.io/rive-skeleton/"><span class="spark-icon" aria-hidden="true"></span>Open standalone animation</a>
           <details><summary>Artist’s note</summary><p>This may be my last Rive animation, since exporting moved behind a subscription.</p></details>
         </div>
         <div class="rive-panel">
@@ -85,7 +84,7 @@
           </div>
           <div class="stage-controls">
             <span>Rive <span class="divider">/</span> Character study</span>
-            <button id="motion-toggle" type="button" disabled>Pause animation</button>
+            <button class="sticker lilac" id="motion-toggle" type="button" disabled>Pause animation</button>
           </div>
           <noscript><p>Enable JavaScript or open the standalone animation.</p></noscript>
         </div>
@@ -94,20 +93,23 @@
 
     <section class="wrap section" id="source" aria-labelledby="source-title">
       <div class="section-head">
-        <div><p class="eyebrow"><span class="rule"></span> Open source</p><h2 id="source-title">Hackintosh projects<span>.</span></h2></div>
-        <p>Guides and configurations from my time exploring how macOS works on PC hardware.</p>
+        <h2 id="source-title">Open <em>source.</em></h2>
+        <p>Tools I build, hardware I experiment with, and notes from running macOS on PC laptops.</p>
+      </div>
+      <div class="project-pair">
+        <article class="project-card asus"><h3>ASUS Vivobook X1605VA Hackintosh</h3><p>OpenCore for macOS Tahoe, with custom ASUS controls and touchpad support in the boot picker.</p><a class="sticker mint" href="https://github.com/samuelnotfound/Asus-X1605VA-Hackintosh-Tahoe">View configuration</a></article>
+        <article class="project-card drive"><h3>Drive Preview Exporter</h3><p>A Chrome extension for exporting video and PDF previews you can access in Google Drive.</p><a class="sticker blue" href="https://github.com/samuelnotfound/Drive-Preview-Exporter">View extension</a></article>
       </div>
       <div class="source-list">
-        <article><h3>ACPI USB mapping</h3><p>A walkthrough based on my USB port mapping method.</p><div><a href="https://github.com/5T33Z0/OC-Little-Translated/blob/main/Content/03_USB_Fixes/ACPI_Mapping_USB_Ports/XHUB_Method/README.md">Updated guide</a><a href="https://github.com/samuelnotfound/miscellaneous-hackintosh-guides/blob/1dc37dc630dd6a83869dbab41a12f68d4bf08e8a/SSDT_USB_Mapping/README.md">Original guide</a></div></article>
+        <article><h3>ACPI USB mapping</h3><p>A walkthrough based on my USB port mapping method.</p><a href="https://github.com/5T33Z0/OC-Little-Translated/blob/main/Content/03_USB_Fixes/ACPI_Mapping_USB_Ports/XHUB_Method/README.md">Guide</a></article>
         <article><h3>Acer Aspire E1-572G</h3><p>My archived OpenCore configuration for the Acer Aspire laptop.</p><a href="https://github.com/samuelnotfound/E1-572G-Hackintosh">View configuration</a></article>
-        <article><h3>Hackintosh guides</h3><p>My archived collection of hardware notes and setup guides.</p><a href="https://github.com/samuelnotfound/miscellaneous-hackintosh-guides/tree/1dc37dc630dd6a83869dbab41a12f68d4bf08e8a">View archive</a></article>
       </div>
     </section>
   </main>
-  <footer><div class="wrap"><a class="wordmark" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>samuelnotfound</a><a href="#top">Back to top</a></div></footer>
+  <footer><div class="wrap"><a class="wordmark" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>samuelnotfound</a><a class="sticker apricot" href="#top">Back to top</a></div></footer>
 
   <dialog id="screening" aria-labelledby="screening-title">
-    <div class="screening-head"><h2 id="screening-title">Film player</h2><button type="button" class="close" autofocus aria-label="Close player">×</button></div>
+    <div class="screening-head"><h2 id="screening-title">Film player</h2><button type="button" class="sticker apricot close" autofocus aria-label="Close player">×</button></div>
     <div id="player"></div>
     <div class="screening-foot"><span>Facebook Video</span><a id="original-post" target="_blank" rel="noopener">Watch on Facebook</a></div>
   </dialog>

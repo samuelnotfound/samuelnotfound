@@ -20,7 +20,7 @@ for (const film of document.querySelectorAll('.film[data-ratio]')) {
       width: String(Math.max(220, Math.round(Math.min(player.clientWidth, window.innerHeight * .68 * Number(film.dataset.ratio))))),
     });
     const frame = document.createElement('iframe');
-    frame.title = title.textContent + ' — Facebook video player';
+    frame.title = title.textContent + ' â€” Facebook video player';
     frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
     frame.allowFullscreen = true;
     frame.src = embed.href;
@@ -39,23 +39,22 @@ dialog.addEventListener('close', () => player.replaceChildren());
 const stage = document.querySelector('#stage');
 const canvas = document.querySelector('#skeleton');
 const message = document.querySelector('#rive-message');
-const toggle = document.querySelector('#motion-toggle');
+message.textContent = 'Loading animation…';
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let animation;
 let ready = false;
 let visible = false;
-let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let engaged = false;
 
 function updateAnimation() {
   if (!ready) return;
-  if (visible && !document.hidden && !paused) animation.play();
+  if (visible && !document.hidden && (!reducedMotion.matches || engaged)) animation.play();
   else animation.pause();
-  toggle.textContent = paused ? 'Play animation' : 'Pause animation';
 }
 
 function showRiveError() {
   message.hidden = false;
-  message.textContent = 'The animation couldn’t load. Try the standalone version.';
-  toggle.disabled = true;
+  message.textContent = 'The animation couldnâ€™t load. Refresh the page to try again.';
 }
 
 function loadAnimation() {
@@ -75,7 +74,6 @@ function loadAnimation() {
           animation.resizeDrawingSurfaceToCanvas();
           ready = true;
           message.hidden = true;
-          toggle.disabled = false;
           updateAnimation();
           new ResizeObserver(() => animation.resizeDrawingSurfaceToCanvas()).observe(stage);
         },
@@ -100,8 +98,12 @@ new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   updateAnimation();
 }).observe(stage);
-toggle.addEventListener('click', () => {
-  paused = !paused;
+canvas.addEventListener('pointerdown', () => {
+  engaged = true;
+  updateAnimation();
+});
+reducedMotion.addEventListener('change', () => {
+  engaged = false;
   updateAnimation();
 });
 document.addEventListener('visibilitychange', updateAnimation);
